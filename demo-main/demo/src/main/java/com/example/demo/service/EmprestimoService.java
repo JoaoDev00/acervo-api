@@ -10,6 +10,8 @@ import com.example.demo.repository.EmprestimoRepository;
 import com.example.demo.repository.LivroRepository;
 import com.example.demo.repository.PessoaRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class EmprestimoService {
 
@@ -26,6 +28,7 @@ public class EmprestimoService {
     }
 
     // MÉTODO PARA PEGAR LIVRO
+    @Transactional 
     public EmprestimoModel realizarEmprestimo(Long livroID, Long pessoaID) {
         LivroModel livro = livroRepository.findById(livroID)
                 .orElseThrow(() -> new RuntimeException("Livro não encontrado com ID: " + livroID));
@@ -50,6 +53,7 @@ public class EmprestimoService {
     }
 
     // MÉTODO PARA DEVOLVER LIVRO
+    @Transactional 
     public EmprestimoModel devolverLivro(Long emprestimoID) {
         EmprestimoModel emprestimo = emprestimoRepository.findById(emprestimoID)
                 .orElseThrow(() -> new RuntimeException("Registro de empréstimo não encontrado."));
