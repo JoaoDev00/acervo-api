@@ -1,33 +1,66 @@
-# 📚 Sistema de Gestão de Acervo e Empréstimos - Backend
+# 📚 Acervo API
 
-Este é o "coração" de um sistema de biblioteca robusto, desenvolvido com o objetivo de gerenciar o ciclo de vida completo de livros, usuários e o fluxo de empréstimos/devoluções. O projeto foi construído seguindo as melhores práticas de desenvolvimento, com separação de responsabilidades e tratamento global de exceções.
+API REST para gerenciamento de um acervo de livros, desenvolvida com Java e Spring Boot.
 
-![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring](https://img.shields.io/badge/spring-%236DB33F.svg?style=for-the-badge&logo=spring&logoColor=white)
-![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=Hibernate&logoColor=white)
-![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+Esse projeto foi criado com o objetivo de praticar desenvolvimento backend, criação de APIs, persistência de dados e implementação de regras de negócio.
 
----
+Atualmente o sistema permite cadastrar usuários e livros, realizar empréstimos e registrar devoluções.
 
-## 🚀 Principais Funcionalidades
+## Tecnologias utilizadas
 
-* **CRUD Completo de Livros:** Gestão de títulos, autores e status do acervo.
-* **Gestão de Usuários:** Cadastro e organização de pessoas vinculadas ao sistema.
-* **Lógica de Negócio de Empréstimos:** Controle inteligente que impede o empréstimo de livros já ocupados.
-* **Fluxo de Devolução:** Atualização automática de status e datas ao retornar um exemplar.
-* **Escudo de Erros (Global Exception Handler):** Tratamento centralizado de erros para fornecer respostas JSON limpas ao Frontend.
-* **Persistência de Dados:** Configuração de banco de dados H2 com salvamento em arquivo físico (`/data`).
+- Java 21
+- Spring Boot
+- Spring Data JPA
+- Spring Security
+- H2
+- Maven
+- Lombok
 
----
+## Funcionalidades
 
-## 📐 Arquitetura do Sistema
+- Cadastro e consulta de usuários
+- Cadastro e consulta de livros
+- Atualização e exclusão de registros
+- Empréstimo de livros
+- Devolução de livros
+- Controle de disponibilidade dos livros
+- Senhas protegidas utilizando BCrypt
 
-O projeto utiliza uma arquitetura em camadas (Controller, Service, Repository) para garantir que a lógica de negócio esteja isolada da infraestrutura.
+## Estrutura do projeto
 
-```mermaid
-graph TD
-    A[Frontend React] -->|JSON/HTTP| B[Controller]
-    B --> C[Service - Regras de Negócio]
-    C --> D[Repository - JPA]
-    D --> E[Base de Dados H2]
-    C -->|Validação| F[Global Exception Handler]
+O projeto está dividido principalmente em:
+
+- `controller` - endpoints da API
+- `service` - regras de negócio
+- `repository` - acesso aos dados
+- `model` - entidades da aplicação
+
+## Empréstimos
+
+Ao realizar um empréstimo, o sistema verifica se o livro e o usuário existem e se o livro está disponível.
+
+Quando o empréstimo é realizado, o status do livro é alterado para `EMPRESTADO`.
+
+Na devolução, o livro volta para o status `DISPONIVEL`.
+
+As operações de empréstimo e devolução utilizam transações para evitar inconsistências nos dados em caso de falha durante o processo.
+
+## Segurança
+
+As senhas dos usuários são processadas com BCrypt antes de serem armazenadas.
+
+O campo de senha também não é retornado nas respostas JSON da API.
+
+A autenticação e autorização ainda estão em desenvolvimento.
+
+## Como executar
+
+### Requisitos
+
+- Java 21
+- Maven
+
+Clone o repositório:
+
+```bash
+git clone https://github.com/JoaoDev00/acervo-api.git
